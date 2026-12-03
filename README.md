@@ -28,5 +28,5 @@ Frontend (HTML5 + Bootstrap 5 + Vanilla JS fetch) is in `src/main/resources/stat
 
 Sample body:
 {"patientName":"Ravi Kumar","age":45,"gender":"Male","admissionDate":"2026-11-20","ailment":"Viral fever","assignedDoctor":"Dr. Rao"}
-LIVE DEMO 
-Deployed website:https://hospital-management-system-fxfp.onrender.com/
+|LIVE DEMO| 
+|Deployed website:https://hospital-management-system-fxfp.onrender.com/|
