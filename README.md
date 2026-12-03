@@ -1,5 +1,6 @@
 ![image alt](https://github.com/poorvibudihal/hospital-management-system/blob/4179c42f25b5cbd95985bd70c34861b6096832cf/Screenshot%202026-11-30%20174302.png)
 # Hospital Management System (Spring Boot REST API + Bootstrap UI)
+![image alt](https://github.com/poorvibudihal/hospital-management-system/blob/978ed70ce49ad1d1950ec377d3b47cdaf508ee64/Screenshot%202026-12-03%20231425.png).
 
 Layers: REST Controller -> Service -> Spring Data JPA Repository -> MySQL (`Patients` table).
 Frontend (HTML5 + Bootstrap 5 + Vanilla JS fetch) is in `src/main/resources/static/`.
