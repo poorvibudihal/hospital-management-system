@@ -123,12 +123,4 @@ The `hospital_db` database and tables are created automatically when the applica
 - **Hosting:** Render
 - **Containerization:** Docker
 
-## 👩‍💻 Developer
 
-**Poorvi Budihal**
-
-GitHub: [poorvibudihal](https://github.com/poorvibudihal)
-
----
-
-⭐ If you find this project useful, consider giving it a star!
