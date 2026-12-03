@@ -335,6 +335,7 @@ function clearForm() {
     $('patientForm').reset();
     $('patientForm').classList.remove('was-validated');
     $('patientId').value = '';
+    ['patientName', 'age', 'ailment'].forEach((id) => $(id).setCustomValidity(''));
 }
 
 $('btnAdd').onclick = () => {
@@ -363,15 +364,46 @@ function openEdit(p) {
     patientModal.show();
 }
 
+// ---- Type checks for the patient form ----
+function setCheck(input, ok, message) {
+    input.setCustomValidity(ok ? '' : message);
+    const fb = input.parentElement.querySelector('.invalid-feedback');
+    if (fb && !ok) fb.textContent = message;
+}
+
+function runChecks() {
+    const name = $('patientName').value.trim();
+    const ailment = $('ailment').value.trim();
+    const age = $('age').value;
+
+    setCheck($('patientName'), /^[A-Za-z ]+$/.test(name),
+        name ? 'Name must contain only letters and spaces.' : 'Patient name is required.');
+    setCheck($('age'), /^\d+$/.test(age) && Number(age) >= 0 && Number(age) <= 120,
+        'Age must be a whole number between 0 and 120.');
+    setCheck($('ailment'), /[A-Za-z]/.test(ailment),
+        ailment ? 'Ailment must contain letters, not only numbers.' : 'Ailment is required.');
+}
+
+// Name: digits and symbols are removed as the user types or pastes
+$('patientName').addEventListener('input', () => {
+    $('patientName').value = $('patientName').value.replace(/[^A-Za-z ]/g, '');
+    runChecks();
+});
+
+// Age: block e, +, -, . in the number box
+$('age').addEventListener('keydown', (e) => {
+    if (['e', 'E', '+', '-', '.'].includes(e.key)) e.preventDefault();
+});
+$('age').addEventListener('input', runChecks);
+$('ailment').addEventListener('input', runChecks);
+
 $('patientForm').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const form = ev.target;
-    const age = Number($('age').value);
-    const valid = form.checkValidity()
-        && $('patientName').value.trim() && $('ailment').value.trim()
-        && $('assignedDoctor').value.trim() && age >= 0 && age <= 120;
+    runChecks();
     form.classList.add('was-validated');
-    if (!valid) return;
+    if (!form.checkValidity()) return;
+    const age = Number($('age').value);
 
     const payload = {
         patientName: $('patientName').value.trim(),
@@ -394,9 +426,11 @@ $('patientForm').addEventListener('submit', async (ev) => {
     } catch (e) { showAlert(e.message, 'danger'); }
 });
 
+// ---- Delete: always asks "Are you sure?" first ----
 function openDelete(p) {
     deleteId = p.patientId;
-    $('deleteText').textContent = `Delete patient "${p.patientName}" (ID ${p.patientId})?`;
+    $('deleteText').textContent =
+        `Are you sure you want to delete the record of "${p.patientName}" (ID ${p.patientId})? This cannot be undone.`;
     deleteModal.show();
 }
 

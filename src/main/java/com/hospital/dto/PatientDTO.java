@@ -9,6 +9,7 @@ public class PatientDTO {
 
     @NotBlank(message = "Patient name is required")
     @Size(max = 100, message = "Patient name must be at most 100 characters")
+    @Pattern(regexp = "^[A-Za-z ]+$", message = "Patient name must contain only letters and spaces")
     private String patientName;
 
     @NotNull(message = "Age is required")
@@ -18,6 +19,7 @@ public class PatientDTO {
 
     @NotBlank(message = "Gender is required")
     @Size(max = 10, message = "Gender must be at most 10 characters")
+    @Pattern(regexp = "^(Male|Female|Other)$", message = "Gender must be Male, Female or Other")
     private String gender;
 
     @NotNull(message = "Admission date is required")
@@ -25,10 +27,12 @@ public class PatientDTO {
 
     @NotBlank(message = "Ailment is required")
     @Size(max = 255, message = "Ailment must be at most 255 characters")
+    @Pattern(regexp = ".*[A-Za-z].*", message = "Ailment must contain letters, not only numbers")
     private String ailment;
 
     @NotBlank(message = "Assigned doctor is required")
     @Size(max = 100, message = "Assigned doctor must be at most 100 characters")
+    @Pattern(regexp = ".*[A-Za-z].*", message = "Assigned doctor must contain letters")
     private String assignedDoctor;
 
     public PatientDTO() {}
