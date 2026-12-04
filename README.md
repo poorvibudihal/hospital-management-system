@@ -2,19 +2,19 @@
 
 A web-based **Hospital Management System** developed using Spring Boot REST API, Spring Data JPA, MySQL-compatible database (TiDB Cloud), HTML5, Bootstrap 5, and JavaScript.
 
-## 🚀 LIVE DEMO
+#  LIVE DEMO
 
-# 🌐 [CLICK HERE TO OPEN THE LIVE WEBSITE](https://hospital-management-system-fxfp.onrender.com/)
+  [CLICK HERE TO OPEN THE LIVE WEBSITE](https://hospital-management-system-fxfp.onrender.com/)
 
 **Live Application:** https://hospital-management-system-fxfp.onrender.com
 
-## 📸 Screenshots
+
 
 ![Hospital Management System Dashboard](https://raw.githubusercontent.com/poorvibudihal/hospital-management-system/4179c42f25b5cbd95985bd70c34861b6096832cf/Screenshot%202026-11-30%20174302.png)
 
 ![Hospital Management System Interface](https://raw.githubusercontent.com/poorvibudihal/hospital-management-system/978ed70ce49ad1d1950ec377d3b47cdaf508ee64/Screenshot%202026-12-03%20231425.png)
 
-## ✨ Features
+#  Features
 
 - Add new patients
 - View all patients
@@ -26,7 +26,7 @@ A web-based **Hospital Management System** developed using Spring Boot REST API,
 - Generate doctor-wise reports
 - View patient count per doctor
 
-## 🛠️ Technologies Used
+#  Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -45,7 +45,7 @@ A web-based **Hospital Management System** developed using Spring Boot REST API,
 | Render | Cloud deployment |
 | Git & GitHub | Version control |
 
-## 🏗️ Project Architecture
+# Project Architecture
 
 The application follows a layered architecture:
 
@@ -57,7 +57,7 @@ Frontend files are located in:
 
 `src/main/resources/static/`
 
-## 🔗 REST API Endpoints
+# REST API Endpoints
 
 | Operation | Method | Endpoint | Status |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Frontend files are located in:
 | Doctor Report | GET | `/api/v1/patients/reports/doctor?doctor=` | 200 |
 | Patient Count per Doctor | GET | `/api/v1/patients/reports/doctor-count` | 200 |
 
-## 📝 Sample JSON Request
+# Sample JSON Request
 
 ```json
 {
@@ -84,15 +84,15 @@ Frontend files are located in:
 }
 ```
 
-## ⚙️ Run Locally
+# Run Locally
 
-### Prerequisites
+# Prerequisites
 
 - Java 17 or later
 - Maven
 - MySQL database
 
-### Steps
+# Steps
 
 1. Clone the repository:
 
@@ -116,7 +116,7 @@ mvn spring-boot:run
 
 The `hospital_db` database and tables are created automatically when the application connects successfully, using Hibernate's `ddl-auto=update` configuration.
 
-## ☁️ Deployment
+# Deployment
 
 - **Backend:** Spring Boot
 - **Database:** TiDB Cloud Starter
