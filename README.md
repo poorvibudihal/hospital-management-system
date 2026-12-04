@@ -6,7 +6,7 @@ A web-based **Hospital Management System** developed using Spring Boot REST API,
 
 # 🌐 [CLICK HERE TO OPEN THE LIVE WEBSITE](https://hospital-management-system-fxfp.onrender.com/)
 
-**Live Application:** https://hospital-management-system-fxfp.onrender.com/
+**Live Application:** https://hospital-management-system-fxfp.onrender.com
 
 ## 📸 Screenshots
 
