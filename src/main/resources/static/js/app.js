@@ -331,17 +331,41 @@ $('btnFind').onclick = async () => {
 };
 $('findId').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnFind').click(); });
 
+// ---- Gender: radio buttons ----
+function getGender() {
+    const r = document.querySelector('input[name="gender"]:checked');
+    return r ? r.value : '';
+}
+
+function setGender(value) {
+    document.querySelectorAll('input[name="gender"]').forEach((r) => {
+        r.checked = (r.value === value);
+    });
+}
+
+// ---- Admission date: works with Flatpickr (falls back to plain value) ----
+function setDateValue(id, value) {
+    const el = $(id);
+    if (el._flatpickr) {
+        if (value) el._flatpickr.setDate(value, true);
+        else el._flatpickr.clear();
+    } else {
+        el.value = value || '';
+    }
+}
+
 function clearForm() {
     $('patientForm').reset();
     $('patientForm').classList.remove('was-validated');
     $('patientId').value = '';
+    setDateValue('admissionDate', '');
     ['patientName', 'age', 'ailment'].forEach((id) => $(id).setCustomValidity(''));
 }
 
 $('btnAdd').onclick = () => {
     clearForm();
     $('modalTitle').textContent = 'Add Patient';
-    $('admissionDate').value = todayStr();
+    setDateValue('admissionDate', todayStr());
     patientModal.show();
 };
 
@@ -351,8 +375,8 @@ function openEdit(p) {
     $('patientId').value = p.patientId;
     $('patientName').value = p.patientName;
     $('age').value = p.age;
-    $('gender').value = p.gender;
-    $('admissionDate').value = p.admissionDate;
+    setGender(p.gender);
+    setDateValue('admissionDate', p.admissionDate);
     $('ailment').value = p.ailment;
     if (![...$('assignedDoctor').options].some((o) => o.value === p.assignedDoctor)) {
         const extra = document.createElement('option');
@@ -396,6 +420,7 @@ $('age').addEventListener('keydown', (e) => {
 });
 $('age').addEventListener('input', runChecks);
 $('ailment').addEventListener('input', runChecks);
+$('ailment').addEventListener('change', runChecks);
 
 $('patientForm').addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -408,7 +433,7 @@ $('patientForm').addEventListener('submit', async (ev) => {
     const payload = {
         patientName: $('patientName').value.trim(),
         age: age,
-        gender: $('gender').value,
+        gender: getGender(),
         admissionDate: $('admissionDate').value,
         ailment: $('ailment').value.trim(),
         assignedDoctor: $('assignedDoctor').value

@@ -101,11 +101,7 @@ body {
 .bar-fill { height: 100%; border-radius: 8px; transition: width .6s; }
 .bar-num { width: 24px; text-align: right; font-weight: 700; }
 
-.hms-table thead th {
-    background: #eef6fb; color: var(--navy); font-weight: 600;
-    border-bottom: 2px solid #cfe3f1; white-space: nowrap;
-}
-.hms-table tbody tr:hover { background: #f1fafb; }
+/* (table header/row rules live in the TABLE section further below) */
 .p-avatar {
     width: 36px; height: 36px; border-radius: 50%; color: #fff; font-weight: 700;
     display: inline-flex; align-items: center; justify-content: center; margin-right: 8px;
@@ -202,12 +198,53 @@ body {
 .doc-avatar { box-shadow: 0 4px 10px rgba(0, 0, 0, .2); }
 .doc-count { background: #fff; }
 
-/* Table */
-.hms-table thead th { background: linear-gradient(90deg, #e3f0ff, #e6fbf5); }
-.hms-table tbody tr { transition: background .2s; animation: rise .4s ease both; }
-.hms-table tbody tr:nth-child(even) { background: #fafcff; }
-.hms-table tbody tr:hover { background: #eaf7ff; }
+/* ================= TABLE (CORRECTED) ================= */
+
+/* One consistent header color instead of a gradient per cell */
+.hms-table thead th {
+    background: #eaf4fd;
+    color: var(--navy);
+    font-weight: 600;
+    border-bottom: 2px solid #cfe3f1;
+    white-space: nowrap;
+}
+
+/* Bootstrap variables so hover/striping override the default gray */
+.hms-table {
+    --bs-table-hover-bg: #eaf7ff;
+    --bs-table-hover-color: inherit;
+    --bs-table-striped-bg: #fafcff;
+    --bs-table-striped-color: inherit;
+}
+
+/* Row hover and striping applied to the cells (what Bootstrap actually paints) */
+.hms-table tbody td { transition: background-color .2s; }
+.hms-table tbody tr:nth-child(even) > td { background-color: #fafcff; }
+.hms-table tbody tr:hover > td,
+.hms-table tbody tr:nth-child(even):hover > td {
+    background-color: #eaf7ff;
+    box-shadow: none;
+}
+
+/* Left-edge slivers removed: animate cells, not the <tr> */
+.hms-table tbody tr {
+    animation: none;
+    border-left: 0 !important;
+    box-shadow: none !important;
+}
+.hms-table tbody td { animation: rise .4s ease both; }
+.hms-table tbody td:first-child { border-left: 0; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Tidy Actions column */
+.hms-table th:last-child,
+.hms-table td:last-child {
+    width: 140px;
+    white-space: nowrap;
+    padding-right: 16px;
+}
+.hms-table td:last-child .btn + .btn { margin-left: 4px; }
+
 .p-avatar { box-shadow: 0 3px 8px rgba(0, 0, 0, .2); }
 .chip { box-shadow: 0 2px 5px rgba(0, 0, 0, .15); }
 .chip-ailment { background: linear-gradient(90deg, #fff1e0, #ffe0ea); color: #b4400a; }
@@ -222,3 +259,159 @@ body {
 .form-control:focus, .form-select:focus { border-color: #7b4fd0; box-shadow: 0 0 0 .2rem rgba(123, 79, 208, .2); }
 .detail-item:nth-child(odd) { background: #eef5ff; }
 .detail-item:nth-child(even) { background: #f3ecff; }
+
+/* ================= LARGER DATE FIELDS ================= */
+/* Flatpickr changes type="date" to text, so target both selectors */
+input[type="date"],
+input.flatpickr-input {
+    min-height: 56px;
+    font-size: 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2px solid #cfe3f1;
+    cursor: pointer;
+}
+
+/* Native icon (used only if Flatpickr fails to load) */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+}
+
+/* ================= LARGER FLATPICKR CALENDAR POPUP ================= */
+/* To make it even bigger, change all 380px values together (e.g. 440px) */
+.flatpickr-calendar {
+    width: 380px;
+    font-size: 18px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(20, 60, 100, .25);
+    z-index: 3000 !important; /* stays above Bootstrap modals */
+}
+.flatpickr-innerContainer,
+.flatpickr-rContainer,
+.flatpickr-days {
+    width: 380px;
+}
+.dayContainer {
+    width: 380px;
+    min-width: 380px;
+    max-width: 380px;
+}
+.flatpickr-day {
+    max-width: 54px;
+    height: 48px;
+    line-height: 48px;
+}
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+    background: #1c6dd0;
+    border-color: #1c6dd0;
+}
+.flatpickr-day.today { border-color: #7b4fd0; }
+.flatpickr-day.today:hover { background: #7b4fd0; color: #fff; }
+.flatpickr-current-month { font-size: 125%; }
+.flatpickr-months .flatpickr-month { height: 50px; }
+.flatpickr-weekday { font-size: 90%; font-weight: 600; }
+
+/* ================= EXTRA LARGE CALENDAR ================= */
+.flatpickr-calendar.calendar-xl {
+    width: 520px;
+    font-size: 22px;
+    border-radius: 20px;
+    padding-bottom: 10px;
+    box-shadow: 0 14px 40px rgba(20, 60, 100, .3);
+}
+.calendar-xl .flatpickr-innerContainer,
+.calendar-xl .flatpickr-rContainer,
+.calendar-xl .flatpickr-days,
+.calendar-xl .dayContainer {
+    width: 520px;
+    min-width: 520px;
+    max-width: 520px;
+}
+.calendar-xl .flatpickr-day {
+    max-width: 74px;
+    height: 64px;
+    line-height: 64px;
+    font-size: 20px;
+    margin-top: 2px;
+}
+.calendar-xl .flatpickr-months .flatpickr-month,
+.calendar-xl .flatpickr-current-month { height: 64px; }
+.calendar-xl .flatpickr-current-month { font-size: 130%; padding-top: 14px; }
+.calendar-xl .flatpickr-weekday { font-size: 85%; font-weight: 700; }
+.calendar-xl .flatpickr-prev-month,
+.calendar-xl .flatpickr-next-month { padding: 20px; }
+.calendar-xl .flatpickr-prev-month svg,
+.calendar-xl .flatpickr-next-month svg { width: 20px; height: 20px; }
+
+/* Keeps the calendar inside small phone screens */
+@media (max-width: 560px) {
+    .flatpickr-calendar.calendar-xl,
+    .calendar-xl .flatpickr-innerContainer,
+    .calendar-xl .flatpickr-rContainer,
+    .calendar-xl .flatpickr-days,
+    .calendar-xl .dayContainer {
+        width: 94vw; min-width: 0; max-width: 94vw;
+    }
+    .calendar-xl .flatpickr-day { max-width: 13.4vw; height: 13vw; line-height: 13vw; }
+}
+
+/* ================= LARGER DROPDOWNS ================= */
+select.form-select,
+select {
+    min-height: 56px;
+    font-size: 18px;
+    padding: 12px 44px 12px 16px;
+    border-radius: 12px;
+    border: 2px solid #cfe3f1;
+    cursor: pointer;
+}
+
+/* Bigger option list (works in Chrome and Edge) */
+select.form-select option,
+select option {
+    font-size: 20px;
+    padding: 12px 16px;
+}
+
+/* Bigger dropdown arrow */
+select.form-select {
+    background-size: 20px 16px;
+    background-position: right 14px center;
+}
+
+/* ================= LARGER DROPDOWN LISTS (open list of options) ================= */
+/* Basic fallback for all browsers */
+select.form-select option {
+    font-size: 22px;
+    padding: 14px 18px;
+}
+
+/* Fully styled, bigger list in Chrome / Edge (browsers that support base-select) */
+@supports (appearance: base-select) {
+    select.form-select,
+    select.form-select::picker(select) {
+        appearance: base-select;
+    }
+    select.form-select::picker-icon { display: none; }   /* keeps your existing arrow */
+
+    select.form-select::picker(select) {
+        background: #fff;
+        border: 2px solid #cfe3f1;
+        border-radius: 14px;
+        padding: 6px;
+        max-height: 60vh;
+        box-shadow: 0 12px 30px rgba(20, 60, 100, .25);
+    }
+    select.form-select option {
+        font-size: 22px;
+        padding: 14px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    select.form-select option::checkmark { display: none; }
+    select.form-select option:hover { background: #eaf7ff; }
+    select.form-select option:checked { background: #e3f0ff; font-weight: 600; }
+}

@@ -1,237 +1,646 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>CareWell Hospital Management</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" rel="stylesheet">
+
     <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body>
 
 <nav class="hms-nav">
+
     <div class="container d-flex align-items-center justify-content-between py-3">
+
         <div class="d-flex align-items-center gap-3">
+
             <div class="brand-cross"><i class="bi bi-plus-lg"></i></div>
+
             <div>
                 <div class="brand-title">CareWell Hospital</div>
                 <div class="brand-sub">Patient Management System</div>
             </div>
+
         </div>
-        <div class="text-white-50 small d-none d-md-block"><i class="bi bi-calendar3"></i> <span id="todayText"></span></div>
+
+        <div class="text-white-50 small d-none d-md-block">
+            <i class="bi bi-calendar3"></i>
+            <span id="todayText"></span>
+        </div>
+
     </div>
+
     <svg class="ecg" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 20 H250 L270 20 L285 4 L300 36 L315 20 H560 L580 20 L595 4 L610 36 L625 20 H900 L920 20 L935 4 L950 36 L965 20 H1200"/>
     </svg>
+
 </nav>
 
+
 <main class="container py-4">
+
     <div id="alertBox"></div>
 
     <section class="hero mb-4">
-        <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+
         <div class="row align-items-center g-3 position-relative">
+
             <div class="col-md-8">
-                <div class="hero-tag"><i class="bi bi-stars"></i> Smart Care &middot; Fast Records</div>
+
+                <div class="hero-tag">
+                    <i class="bi bi-stars"></i> Smart Care · Fast Records
+                </div>
+
                 <h1 class="hero-title">Welcome to CareWell Hospital</h1>
-                <p class="hero-text mb-3">Admit patients, assign doctors and track reports &mdash; all in one colorful dashboard.</p>
-                <button class="btn btn-hero me-2" onclick="document.getElementById('btnAdd').click()"><i class="bi bi-person-plus-fill"></i> New Patient</button>
-                <button class="btn btn-hero-outline" onclick="document.getElementById('findId').focus()"><i class="bi bi-search"></i> Find by ID</button>
+
+                <p class="hero-text mb-3">
+                    Admit patients, assign doctors and track reports — all in one colorful dashboard.
+                </p>
+
+                <button class="btn btn-hero me-2"
+                    onclick="document.getElementById('btnAdd').click()">
+                    <i class="bi bi-person-plus-fill"></i> New Patient
+                </button>
+
+                <button class="btn btn-hero-outline"
+                    onclick="document.getElementById('findId').focus()">
+                    <i class="bi bi-search"></i> Find by ID
+                </button>
+
             </div>
+
             <div class="col-md-4 text-center d-none d-md-block">
-                <div class="hero-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+                <div class="hero-icon">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                </div>
             </div>
+
         </div>
+
     </section>
+
 
     <div class="row g-3 mb-4">
+
         <div class="col-6 col-lg-3">
-            <div class="stat-card s-blue"><i class="bi bi-people-fill"></i>
-                <div><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">Total Patients</div></div></div>
+            <div class="stat-card s-blue">
+                <i class="bi bi-people-fill"></i>
+                <div>
+                    <div class="stat-num" id="statTotal">0</div>
+                    <div class="stat-lbl">Total Patients</div>
+                </div>
+            </div>
         </div>
+
         <div class="col-6 col-lg-3">
-            <div class="stat-card s-green"><i class="bi bi-calendar-check-fill"></i>
-                <div><div class="stat-num" id="statToday">0</div><div class="stat-lbl">Admitted Today</div></div></div>
+            <div class="stat-card s-green">
+                <i class="bi bi-calendar-check-fill"></i>
+                <div>
+                    <div class="stat-num" id="statToday">0</div>
+                    <div class="stat-lbl">Admitted Today</div>
+                </div>
+            </div>
         </div>
+
         <div class="col-6 col-lg-3">
-            <div class="stat-card s-purple"><i class="bi bi-person-badge-fill"></i>
-                <div><div class="stat-num" id="statDoctors">0</div><div class="stat-lbl">Doctors on Duty</div></div></div>
+            <div class="stat-card s-purple">
+                <i class="bi bi-person-badge-fill"></i>
+                <div>
+                    <div class="stat-num" id="statDoctors">0</div>
+                    <div class="stat-lbl">Doctors on Duty</div>
+                </div>
+            </div>
         </div>
+
         <div class="col-6 col-lg-3">
-            <div class="stat-card s-orange"><i class="bi bi-heart-pulse-fill"></i>
-                <div><div class="stat-num" id="statAvg">0</div><div class="stat-lbl">Average Age</div></div></div>
+            <div class="stat-card s-orange">
+                <i class="bi bi-heart-pulse-fill"></i>
+                <div>
+                    <div class="stat-num" id="statAvg">0</div>
+                    <div class="stat-lbl">Average Age</div>
+                </div>
+            </div>
         </div>
+
     </div>
+
 
     <div class="row g-4 mb-4">
+
         <div class="col-lg-5">
+
             <section class="panel mb-4">
-                <div class="panel-head bg-teal"><i class="bi bi-search"></i> Find Patient by ID</div>
-                <div class="p-3">
-                    <div class="input-group">
-                        <input type="number" min="1" id="findId" class="form-control" placeholder="Enter Patient ID">
-                        <button class="btn btn-teal" id="btnFind"><i class="bi bi-search"></i> Find</button>
-                    </div>
+
+                <div class="panel-head bg-teal">
+                    <i class="bi bi-search"></i> Find Patient by ID
                 </div>
+
+                <div class="p-3">
+
+                    <div class="input-group">
+
+                        <input type="number" min="1" id="findId"
+                            class="form-control" placeholder="Enter Patient ID">
+
+                        <button class="btn btn-teal" id="btnFind">
+                            <i class="bi bi-search"></i> Find
+                        </button>
+
+                    </div>
+
+                </div>
+
             </section>
+
 
             <section class="panel">
-                <div class="panel-head bg-blue"><i class="bi bi-clipboard2-data"></i> Reports</div>
-                <div class="p-3">
-                    <ul class="nav nav-pills report-tabs mb-3" role="tablist">
-                        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabDates" type="button">Dates</button></li>
-                        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabAilment" type="button">Ailment</button></li>
-                        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabDoctor" type="button">Doctor</button></li>
-                    </ul>
-                    <div class="tab-content">
-                        <div class="tab-pane fade show active" id="tabDates">
-                            <label class="form-label small text-muted">Admission date range</label>
-                            <div class="input-group">
-                                <input type="date" id="repStart" class="form-control" aria-label="Start date">
-                                <input type="date" id="repEnd" class="form-control" aria-label="End date">
-                                <button class="btn btn-blue" id="btnDates">Go</button>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade" id="tabAilment">
-                            <label class="form-label small text-muted">Ailment keyword</label>
-                            <div class="input-group">
-                                <input type="text" id="repAilment" class="form-control" placeholder="e.g. fever">
-                                <button class="btn btn-blue" id="btnAilment">Go</button>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade" id="tabDoctor">
-                            <label class="form-label small text-muted">Assigned doctor</label>
-                            <div class="input-group">
-                                <select id="repDoctor" class="form-select" aria-label="Doctor"></select>
-                                <button class="btn btn-blue" id="btnDoctor">Go</button>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="btn btn-outline-secondary btn-sm mt-3" id="btnReset"><i class="bi bi-arrow-counterclockwise"></i> Show all patients</button>
+
+                <div class="panel-head bg-blue">
+                    <i class="bi bi-clipboard2-data"></i> Reports
                 </div>
+
+                <div class="p-3">
+
+                    <ul class="nav nav-pills report-tabs mb-3" role="tablist">
+
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="pill"
+                                data-bs-target="#tabDates" type="button">
+                                Dates
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="pill"
+                                data-bs-target="#tabAilment" type="button">
+                                Ailment
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="pill"
+                                data-bs-target="#tabDoctor" type="button">
+                                Doctor
+                            </button>
+                        </li>
+
+                    </ul>
+
+
+                    <div class="tab-content">
+
+                        <div class="tab-pane fade show active" id="tabDates">
+
+                            <label class="form-label small text-muted">
+                                Admission date range
+                            </label>
+
+                            <div class="input-group">
+
+                                <input type="date" id="repStart" class="form-control"
+                                    aria-label="Start date">
+
+                                <input type="date" id="repEnd" class="form-control"
+                                    aria-label="End date">
+
+                                <button class="btn btn-blue" id="btnDates">Go</button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="tab-pane fade" id="tabAilment">
+
+                            <label class="form-label small text-muted">
+                                Ailment keyword
+                            </label>
+
+                            <div class="input-group">
+
+                                <input type="text" id="repAilment"
+                                    class="form-control" placeholder="e.g. fever">
+
+                                <button class="btn btn-blue" id="btnAilment">Go</button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="tab-pane fade" id="tabDoctor">
+
+                            <label class="form-label small text-muted">
+                                Assigned doctor
+                            </label>
+
+                            <div class="input-group">
+
+                                <select id="repDoctor" class="form-select"
+                                    aria-label="Doctor"></select>
+
+                                <button class="btn btn-blue" id="btnDoctor">Go</button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-outline-secondary btn-sm mt-3" id="btnReset">
+                        <i class="bi bi-arrow-counterclockwise"></i> Show all patients
+                    </button>
+
+                </div>
+
             </section>
+
         </div>
+
 
         <div class="col-lg-7">
+
             <section class="panel h-100">
-                <div class="panel-head bg-purple"><i class="bi bi-person-badge"></i> Doctors on Duty
-                    <span class="small opacity-75 ms-2">click a doctor to see their patients</span></div>
-                <div class="p-3">
-                    <div class="row g-3" id="doctorCards"></div>
-                    <hr>
-                    <div class="fw-semibold mb-2"><i class="bi bi-bar-chart-fill text-primary"></i> Patients per doctor</div>
-                    <div id="countsBox"></div>
+
+                <div class="panel-head bg-purple">
+                    <i class="bi bi-person-badge"></i> Doctors on Duty
+                    <span class="small opacity-75 ms-2">
+                        click a doctor to see their patients
+                    </span>
                 </div>
+
+                <div class="p-3">
+
+                    <div class="row g-3" id="doctorCards"></div>
+
+                    <hr>
+
+                    <div class="fw-semibold mb-2">
+                        <i class="bi bi-bar-chart-fill text-primary"></i>
+                        Patients per doctor
+                    </div>
+
+                    <div id="countsBox"></div>
+
+                </div>
+
             </section>
+
         </div>
+
     </div>
+
 
     <section class="panel mb-5" id="tableSection">
+
         <div class="panel-head bg-navy d-flex justify-content-between align-items-center">
-            <span><i class="bi bi-journal-medical"></i> <span id="tableTitle">All Patients</span></span>
-            <button class="btn btn-light btn-sm fw-semibold" id="btnAdd"><i class="bi bi-person-plus-fill text-success"></i> Add Patient</button>
+
+            <span>
+                <i class="bi bi-journal-medical"></i>
+                <span id="tableTitle">All Patients</span>
+            </span>
+
+            <button class="btn btn-light btn-sm fw-semibold" id="btnAdd">
+                <i class="bi bi-person-plus-fill text-success"></i> Add Patient
+            </button>
+
         </div>
+
         <div class="table-responsive">
+
             <table class="table table-hover align-middle mb-0 hms-table">
+
                 <thead>
-                <tr>
-                    <th>ID</th><th>Patient</th><th>Age</th><th>Gender</th>
-                    <th>Admission</th><th>Ailment</th><th>Doctor</th><th class="text-end">Actions</th>
-                </tr>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Admission</th>
+                        <th>Ailment</th>
+                        <th>Doctor</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
                 </thead>
+
                 <tbody id="patientBody"></tbody>
+
             </table>
+
         </div>
+
     </section>
+
 </main>
 
-<footer class="text-center text-muted small pb-4">CareWell Hospital Management System &middot; Spring Boot + MySQL</footer>
+
+<footer class="text-center text-muted small pb-4">
+    CareWell Hospital Management System · Spring Boot + MySQL
+</footer>
+
+
+<!-- ADD PATIENT MODAL -->
 
 <div class="modal fade" id="patientModal" tabindex="-1" aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
+
         <form class="modal-content" id="patientForm" novalidate>
+
             <div class="modal-header modal-grad">
+
                 <h5 class="modal-title" id="modalTitle">Add Patient</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <button type="button" class="btn-close btn-close-white"
+                    data-bs-dismiss="modal" aria-label="Close"></button>
+
             </div>
+
+
             <div class="modal-body">
+
                 <input type="hidden" id="patientId">
+
+
+                <!-- PATIENT NAME: ONLY ALPHABETS -->
+
                 <div class="mb-3">
+
                     <label for="patientName" class="form-label">Patient Name</label>
-                    <input type="text" class="form-control" id="patientName" maxlength="100" required>
-                    <div class="invalid-feedback">Patient name is required.</div>
+
+                    <input type="text" class="form-control" id="patientName"
+                        maxlength="100" required>
+
+                    <div class="invalid-feedback">
+                        Patient name is required.
+                    </div>
+
                 </div>
+
+
                 <div class="row">
+
                     <div class="col-6 mb-3">
+
                         <label for="age" class="form-label">Age (0-120)</label>
-                        <input type="number" class="form-control" id="age" min="0" max="120" required>
-                        <div class="invalid-feedback">Age must be between 0 and 120.</div>
+
+                        <input type="number" class="form-control" id="age"
+                            min="0" max="120" required>
+
+                        <div class="invalid-feedback">
+                            Age must be between 0 and 120.
+                        </div>
+
                     </div>
+
+
+                    <!-- GENDER: RADIO BUTTONS -->
+
                     <div class="col-6 mb-3">
-                        <label for="gender" class="form-label">Gender</label>
-                        <select class="form-select" id="gender" required>
-                            <option value="">Select...</option>
-                            <option>Male</option>
-                            <option>Female</option>
-                            <option>Other</option>
-                        </select>
-                        <div class="invalid-feedback">Select a gender.</div>
+
+                        <label class="form-label d-block">Gender</label>
+
+                        <div class="d-flex flex-wrap gap-3" id="genderGroup">
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio"
+                                    name="gender" id="genderMale"
+                                    value="Male" required>
+                                <label class="form-check-label"
+                                    for="genderMale">Male</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio"
+                                    name="gender" id="genderFemale"
+                                    value="Female" required>
+                                <label class="form-check-label"
+                                    for="genderFemale">Female</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio"
+                                    name="gender" id="genderOther"
+                                    value="Other" required>
+                                <label class="form-check-label"
+                                    for="genderOther">Other</label>
+                            </div>
+
+                        </div>
+
+                        <div class="invalid-feedback">
+                            Select a gender.
+                        </div>
+
                     </div>
+
                 </div>
+
+
                 <div class="mb-3">
-                    <label for="admissionDate" class="form-label">Admission Date</label>
-                    <input type="date" class="form-control" id="admissionDate" required>
-                    <div class="invalid-feedback">Admission date is required.</div>
+
+                    <label for="admissionDate" class="form-label">
+                        Admission Date
+                    </label>
+
+                    <input type="date" class="form-control"
+                        id="admissionDate" required>
+
+                    <div class="invalid-feedback">
+                        Admission date is required.
+                    </div>
+
                 </div>
+
+
+                <!-- AILMENT: DROPDOWN -->
+
                 <div class="mb-3">
+
                     <label for="ailment" class="form-label">Ailment</label>
-                    <input type="text" class="form-control" id="ailment" maxlength="255" required>
-                    <div class="invalid-feedback">Ailment is required.</div>
+
+                    <select class="form-select" id="ailment" required>
+
+                        <option value="">Select ailment...</option>
+                        <option value="Fever">Fever</option>
+                        <option value="Cold">Cold</option>
+                        <option value="Flu">Flu</option>
+                        <option value="Headache">Headache</option>
+                        <option value="Diabetes">Diabetes</option>
+                        <option value="Hypertension">Hypertension</option>
+                        <option value="Asthma">Asthma</option>
+                        <option value="Heart Disease">Heart Disease</option>
+                        <option value="Injury">Injury</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                    <div class="invalid-feedback">
+                        Ailment is required.
+                    </div>
+
                 </div>
+
+
+                <!-- ASSIGNED DOCTOR: DROPDOWN -->
+
                 <div class="mb-3">
-                    <label for="assignedDoctor" class="form-label">Assigned Doctor</label>
+
+                    <label for="assignedDoctor" class="form-label">
+                        Assigned Doctor
+                    </label>
+
                     <select class="form-select" id="assignedDoctor" required></select>
-                    <div class="invalid-feedback">Select a doctor from the list.</div>
+
+                    <div class="invalid-feedback">
+                        Select a doctor from the list.
+                    </div>
+
                 </div>
+
             </div>
+
+
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn btn-teal"><i class="bi bi-check2-circle"></i> Save</button>
+
+                <button type="button" class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn btn-teal">
+                    <i class="bi bi-check2-circle"></i> Save
+                </button>
+
             </div>
+
         </form>
+
     </div>
+
 </div>
+
+
+<!-- PATIENT DETAILS MODAL -->
 
 <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
+
         <div class="modal-content">
+
             <div class="modal-header modal-grad">
-                <h5 class="modal-title"><i class="bi bi-person-vcard"></i> Patient Details</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <h5 class="modal-title">
+                    <i class="bi bi-person-vcard"></i> Patient Details
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white"
+                    data-bs-dismiss="modal" aria-label="Close"></button>
+
             </div>
+
             <div class="modal-body" id="detailBody"></div>
+
         </div>
+
     </div>
+
 </div>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
 
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered modal-sm">
+
         <div class="modal-content">
+
             <div class="modal-header">
-                <h5 class="modal-title text-danger"><i class="bi bi-exclamation-triangle-fill"></i> Confirm Delete</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <h5 class="modal-title text-danger">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Confirm Delete
+                </h5>
+
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Close"></button>
+
             </div>
-            <div class="modal-body" id="deleteText">Delete this patient?</div>
+
+            <div class="modal-body" id="deleteText">
+                Delete this patient?
+            </div>
+
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-danger" id="btnConfirmDelete">Delete</button>
+
+                <button type="button" class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="button" class="btn btn-danger" id="btnConfirmDelete">
+                    Delete
+                </button>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
 
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- PATIENT NAME VALIDATION -->
+
+<script>
+
+document.getElementById("patientName").addEventListener("input", function () {
+
+    // Remove numbers and special characters immediately.
+    this.value = this.value.replace(/[^A-Za-z ]/g, "");
+
+});
+
+</script>
+
+
+<!-- FLATPICKR LARGE CALENDAR -->
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+
+<script>
+
+flatpickr('input[type="date"]', {
+    dateFormat: "Y-m-d",      // same yyyy-MM-dd format Spring Boot expects
+    allowInput: true,
+    disableMobile: true,
+    onReady: function (selectedDates, dateStr, instance) {
+        instance.calendarContainer.classList.add("calendar-xl");
+    }
+});
+
+</script>
+
+
 <script src="js/app.js"></script>
+
 </body>
+
 </html>
