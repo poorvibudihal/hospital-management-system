@@ -9,10 +9,10 @@ A web-based **Hospital Management System** developed using Spring Boot REST API,
 **Live Application:** https://hospital-management-system-fxfp.onrender.com
 
 
-#HOME PAGE:
+# HOME PAGE:
 ![Hospital Management System Dashboard](https://raw.githubusercontent.com/poorvibudihal/hospital-management-system/4179c42f25b5cbd95985bd70c34861b6096832cf/Screenshot%202026-11-30%20174302.png)
 
- #ADD PATIENT:
+# ADD PATIENT:
 ![Hospital Management System Interface](https://raw.githubusercontent.com/poorvibudihal/hospital-management-system/978ed70ce49ad1d1950ec377d3b47cdaf508ee64/Screenshot%202026-12-03%20231425.png)
 
 #  Features
