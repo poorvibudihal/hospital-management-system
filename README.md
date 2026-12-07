@@ -15,6 +15,9 @@ A web-based **Hospital Management System** developed using Spring Boot REST API,
 # ADD PATIENT:
 ![Hospital Management System Interface](https://raw.githubusercontent.com/poorvibudihal/hospital-management-system/978ed70ce49ad1d1950ec377d3b47cdaf508ee64/Screenshot%202026-12-03%20231425.png)
 
+# VIEW RECORD:
+![Hospital Management System Interface](https://github.com/poorvibudihal/hospital-management-system/blob/c1c700388a1b9093261e5dfbe07a193b753f9ad1/Screenshot%202026-12-07%20102951.png).
+
 #  Features
 
 - Add new patients
