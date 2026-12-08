@@ -1,3 +1,4 @@
+
 package com.hospital.repository;
 
 import com.hospital.entity.Patient;
@@ -10,7 +11,11 @@ import java.util.List;
 @Repository
 public interface PatientRepository extends JpaRepository<Patient, Integer> {
 
-    List<Patient> findByAdmissionDateBetween(LocalDate startDate, LocalDate endDate);
+    // Display patients in ascending ID order
+    List<Patient> findAllByOrderByPatientIdAsc();
+
+    List<Patient> findByAdmissionDateBetween(
+            LocalDate startDate, LocalDate endDate);
 
     List<Patient> findByAilmentContainingIgnoreCase(String ailment);
 
